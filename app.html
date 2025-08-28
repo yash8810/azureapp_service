@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Azure Bot</title>
+</head>
+<body>
+    <h2>Azure Bot Chat</h2>
+    <iframe id="bot-frame"
+        style="min-width: 400px; width: 100%; min-height: 500px;">
+    </iframe>
+
+    <script>
+        // Get bot secret from backend instead of hardcoding
+        fetch("/config")
+            .then(response => response.json())
+            .then(config => {
+                document.getElementById("bot-frame").src =
+                  `https://webchat.botframework.com/embed/ybai_bot?s=${config.botSecret}`;
+            })
+            .catch(err => console.error("Error loading bot config:", err));
+    </script>
+</body>
+</html>
